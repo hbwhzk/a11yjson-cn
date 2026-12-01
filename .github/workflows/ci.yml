@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: schema
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - name: 校验示例（结构 + 附加规则 + Issue 流转）
+        run: npm run validate
+      - name: 负向用例（4 个 fixture 必须被拒绝）
+        run: npm run test:negative

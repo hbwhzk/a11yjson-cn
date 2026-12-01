@@ -1,0 +1,30 @@
+{
+  "id": "com.example.a11yapp",
+  "type": "digitalPlace",
+  "specVersion": "0.5.0",
+  "digitalKind": "web",
+  "identity": "example.test",
+  "vendor": "示例应用运营方",
+  "name": "负向示例：非法流转",
+  "category": "政府网站",
+  "assessments": [],
+  "interfaces": [
+    {
+      "id": "if-main",
+      "name": "首页",
+      "nonVisualCompletable": "unknown",
+      "incidents": [
+        {
+          "id": "ISS-BAD-1",
+          "specVersion": "0.5.0",
+          "objectType": "digitalPlace",
+          "currentStatus": "closed",
+          "history": [
+            { "to": "pending", "at": "2026-11-27T10:00:00+08:00", "by": "tester", "note": "负向示例：pending 直跳 closed 属非法流转" },
+            { "from": "pending", "to": "closed", "at": "2026-11-27T11:00:00+08:00", "by": "tester", "evidence": [ { "kind": "testReport", "uri": "local://evidence/bad.json", "capturedAt": "2026-11-27T11:00:00+08:00" } ] }
+          ]
+        }
+      ]
+    }
+  ]
+}

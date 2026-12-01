@@ -201,7 +201,6 @@ for (const f of files) {
   const warns = errs.filter(e => e.startsWith('WARN') || e.includes(': WARN'));
   const errors = errs.filter(e => !(e.startsWith('WARN') || e.includes(': WARN')));
   const n = Array.isArray(data) ? data.length : 1;
-  warns.forEach(e => console.log(`   ⚠️ ${e}`));
   if (errors.length) {
     fail++;
     console.log(`\n❌ ${f}（${n} 条记录）`);
@@ -210,5 +209,6 @@ for (const f of files) {
   } else {
     console.log(`✅ ${f}（${n} 条记录，结构 + 附加规则 + Issue 流转全通过${warns.length ? `，${warns.length} 条告警` : ''}）`);
   }
+  warns.forEach(e => console.log(`   ⚠️ ${e}`));
 }
 process.exit(fail ? 1 : 0);

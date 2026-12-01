@@ -1,0 +1,12 @@
+{
+  "id": "PL-NO-SPEC",
+  "type": "place",
+  "name": "负向示例：缺 specVersion",
+  "adminCode": "000001",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [116.0, 39.0],
+    "originalCoordSystem": "WGS84",
+    "originalCoordinates": [116.0, 39.0]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ISS-OLD-ENUM",
+  "specVersion": "0.5.0",
+  "objectId": "com.example.a11yapp",
+  "objectType": "digitalPlace",
+  "currentStatus": "已确认",
+  "history": [
+    { "to": "待核", "at": "2026-11-27T10:00:00+08:00", "by": "tester", "note": "负向示例：中文枚举（v0.5 起必须英文码）" },
+    { "from": "待核", "to": "已确认", "at": "2026-11-27T11:00:00+08:00", "by": "tester" }
+  ]
+}
