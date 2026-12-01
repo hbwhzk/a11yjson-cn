@@ -1,0 +1,115 @@
+{
+  "id": "110108-POI-0001",
+  "type": "place",
+  "specVersion": "0.5.0",
+  "name": "示例地铁站 B 口",
+  "adminCode": "110108",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      116.3,
+      39.98
+    ],
+    "originalCoordSystem": "GCJ-02",
+    "originalCoordinates": [
+      116.305,
+      39.981
+    ]
+  },
+  "equipment": [
+    {
+      "id": "110108-POI-0001-ELEV-01",
+      "category": "elevator",
+      "isWorking": false,
+      "outOfOrderReason": "检修中",
+      "alternativeRouteInstructions": "请从 A 口垂直电梯进出站",
+      "servesFloors": [
+        "B1",
+        "1F"
+      ],
+      "entryHint": "进门直行即到轿厢",
+      "capacityPersons": 13
+    }
+  ],
+  "restroom": {
+    "isPaid": false,
+    "openHours": "06:00-23:00",
+    "stallCount": 2
+  },
+  "tactileGuideSegments": [
+    {
+      "id": "TGS-0001",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.3,
+            39.98
+          ],
+          [
+            116.3005,
+            39.9802
+          ]
+        ]
+      },
+      "surface": "obstructed",
+      "obstructedBy": "sharedBike",
+      "obstructionPhoto": {
+        "kind": "photo",
+        "uri": "local://evidence/tgs-0001.jpg",
+        "capturedAt": "2026-11-27T09:30:00+08:00",
+        "context": "拍摄画面含路灯杆 L-12（地物纠偏）"
+      },
+      "widthMM": 300,
+      "connectsTo": [
+        "TGS-0002"
+      ],
+      "capturedAt": "2026-11-27T09:30:00+08:00",
+      "status": {
+        "to": "confirmed",
+        "at": "2026-11-27T09:35:00+08:00",
+        "by": "anon-user-001",
+        "evidence": [
+          {
+            "kind": "photo",
+            "uri": "local://evidence/tgs-0001.jpg",
+            "capturedAt": "2026-11-27T09:30:00+08:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TGS-0002",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.397129,
+            39.916528
+          ],
+          [
+            116.397429,
+            39.916528
+          ]
+        ],
+        "originalCoordSystem": "WGS84",
+        "originalCoordinates": [
+          [
+            116.397129,
+            39.916528
+          ],
+          [
+            116.397429,
+            39.916528
+          ]
+        ]
+      },
+      "surface": "intact",
+      "widthMM": 300,
+      "capturedAt": "2026-11-20T10:00:00+08:00",
+      "connectsTo": [
+        "TGS-0001"
+      ]
+    }
+  ]
+}

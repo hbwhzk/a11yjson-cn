@@ -1,0 +1,373 @@
+{
+  "$id": "https://zeroa11y.site/a11yjson/schema/physical-place.schema.json",
+  "title": "A11yJSON-CN 物理环境域 v0 骨架",
+  "description": "场所/设备 + 国内特色结构化字段 + 盲道段级对象（LineString）。规格来源：spec/02-物理环境域.md。⚠️ v0 骨架：A11yJSON 完整字段继承为 v1 主体工作，本文件仅建模本土化新增/强化部分",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$defs": {
+    "Geometry": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "Point",
+            "LineString"
+          ]
+        },
+        "coordinates": {
+          "description": "库内统一 WGS84（GeoJSON 约定 RFC 7946）：Point=[lng,lat]；LineString=[[lng,lat],...]",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 3
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              },
+              "minItems": 2
+            }
+          ]
+        },
+        "originalCoordSystem": {
+          "$ref": "common.schema.json#/$defs/CoordSystem"
+        },
+        "originalCoordinates": {
+          "description": "采集原始坐标保留（转换误差可追责），形状同 coordinates",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 3
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              },
+              "minItems": 2
+            }
+          ]
+        }
+      }
+    },
+    "PlaceCategoryCN": {
+      "description": "点位类别（对齐官方设施台账「类别」字段），开放枚举——v1 定全表",
+      "type": "string",
+      "minLength": 1
+    },
+    "EquipmentCategoryCN": {
+      "description": "设施类别。DB12 附录 A 14 类目（已核准）为核心建议值：curbRamp/ramp/elevator/wheelchairLift/platformLift/equipmentRental/other；官方台账元素经映射归并。开放字符串以承接真实数据，v1 定全表",
+      "type": "string",
+      "minLength": 1
+    },
+    "SignageInfo": {
+      "description": "无障碍标识独立对象：标识与设施本体各有独立状态，不并入设施属性",
+      "type": "object",
+      "required": [
+        "kind",
+        "status"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "标识种类，如「无障碍标识」"
+        },
+        "status": {
+          "type": "string",
+          "description": "标识状态原文（标准/无/不标准/不涉及…），自由文本"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Evidence"
+          }
+        },
+        "observedAt": {
+          "$ref": "common.schema.json#/$defs/ISODateTime",
+          "description": "同 EquipmentInfoCN.observedAt"
+        }
+      },
+      "additionalProperties": false
+    },
+    "EquipmentInfoCN": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "isWorking"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "$ref": "#/$defs/EquipmentCategoryCN"
+        },
+        "elementName": {
+          "type": "string",
+          "description": "原始元素名称（来源数据原文，保留追溯）"
+        },
+        "isWorking": {
+          "type": "boolean",
+          "description": "实时运行状态（国内电梯故障高频，列为必采字段）"
+        },
+        "statusText": {
+          "type": "string",
+          "description": "原始状态文本（保留来源数据原值，如「标准/无/不标准/未接驳/不涉及/良好/一般」），自由文本不约束枚举"
+        },
+        "status": {
+          "$ref": "common.schema.json#/$defs/SimpleValue",
+          "description": "规范化状态（可选，原始 statusText 经映射后的标准档）"
+        },
+        "connectivity": {
+          "$ref": "common.schema.json#/$defs/Connectivity"
+        },
+        "signage": {
+          "$ref": "#/$defs/SignageInfo"
+        },
+        "outOfOrderReason": {
+          "type": "string"
+        },
+        "alternativeRouteInstructions": {
+          "type": "string",
+          "description": "「电梯坏了走哪条路」——替代路线说明，必采"
+        },
+        "servesFloors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "ElevatorCN：停靠楼层（含负层，如 B2）——DB12 自由文本升级的结构化字段，室内导航原材料"
+        },
+        "entryHint": {
+          "type": "string",
+          "description": "ElevatorCN：「进门左转后右转」类转向提示（TTS 可播报）"
+        },
+        "capacityPersons": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "spotCode": {
+          "type": "string",
+          "description": "WheelchairParkingCN：车位编号（A区12号）"
+        },
+        "isPrivate": {
+          "type": "boolean"
+        },
+        "observedAt": {
+          "$ref": "common.schema.json#/$defs/ISODateTime",
+          "description": "实地观察时间（v0.5 可选，v1 必填）。存量数据无记录级时间时填数据集快照日并在 sourceNote 备注"
+        }
+      },
+      "additionalProperties": true
+    },
+    "RestroomCN": {
+      "type": "object",
+      "properties": {
+        "isPaid": {
+          "type": "boolean",
+          "description": "是否收费——国内高频关切"
+        },
+        "openHours": {
+          "type": "string",
+          "description": "开放时间"
+        },
+        "stallCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "basinCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "TactileSurface": {
+      "enum": [
+        "intact",
+        "damaged",
+        "obstructed",
+        "interrupted",
+        "discontinuous"
+      ],
+      "description": "盲道路面状态（英文代码，中文标签见 locale）：intact=整砖完好/damaged=破损/obstructed=被占/interrupted=中断/discontinuous=不连续"
+    },
+    "TactileObstructedBy": {
+      "enum": [
+        "sharedBike",
+        "parkedCar",
+        "vendor",
+        "construction",
+        "greenBelt",
+        "other"
+      ]
+    },
+    "TactileGuideSegment": {
+      "description": "盲道段级对象（LineString Feature）——填补 DB12 分类空白：13 类官方设施+符号表均无盲道类目，而盲道被占是段级事件，场所级属性无法表达「A到B通、B到C被占」",
+      "type": "object",
+      "required": [
+        "id",
+        "geometry",
+        "surface",
+        "capturedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "geometry": {
+          "$ref": "#/$defs/Geometry"
+        },
+        "surface": {
+          "$ref": "#/$defs/TactileSurface"
+        },
+        "obstructedBy": {
+          "$ref": "#/$defs/TactileObstructedBy"
+        },
+        "obstructionPhoto": {
+          "$ref": "common.schema.json#/$defs/Evidence",
+          "description": "强制：受阻必须挂照片（校验器附加规则）"
+        },
+        "widthMM": {
+          "type": "number",
+          "minimum": 0,
+          "description": "触感条宽度（GB 50763 要求行进盲道 ≥250mm）"
+        },
+        "connectsTo": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "相邻段 id，支持导航拼接"
+        },
+        "capturedAt": {
+          "$ref": "common.schema.json#/$defs/ISODateTime",
+          "description": "动态障碍必须带时间戳：默认有效期 72h，超期自动降级为历史记录，不进导航决策"
+        },
+        "status": {
+          "$ref": "common.schema.json#/$defs/StatusEvent",
+          "description": "（v0.5 起可选：静态段不强制造事件；「被占」段仍强制 obstructionPhoto）"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PlaceInfoCN": {
+      "type": "object",
+      "description": "字段继承 common ObjectId 语义；不在此 allOf 引用以避免 additionalProperties 封闭冲突",
+      "required": [
+        "id",
+        "type",
+        "specVersion",
+        "name",
+        "adminCode",
+        "geometry"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "DB12 GUID 规则（官方台账点位编码可沿用）"
+        },
+        "type": {
+          "const": "place"
+        },
+        "specVersion": {
+          "$ref": "common.schema.json#/$defs/SpecVersion"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adminCode": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$"
+        },
+        "address": {
+          "type": "string",
+          "description": "地址文本"
+        },
+        "category": {
+          "$ref": "#/$defs/PlaceCategoryCN"
+        },
+        "domain": {
+          "type": "string",
+          "description": "所属领域（公共服务场所/城市道路/公共交通/信息交流等）"
+        },
+        "street": {
+          "type": "string",
+          "description": "所属街道"
+        },
+        "geometry": {
+          "$ref": "#/$defs/Geometry"
+        },
+        "equipment": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EquipmentInfoCN"
+          }
+        },
+        "signages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SignageInfo"
+          },
+          "description": "点位级无障碍标识对象集合"
+        },
+        "restroom": {
+          "$ref": "#/$defs/RestroomCN"
+        },
+        "tactileGuideSegments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TactileGuideSegment"
+          },
+          "description": "盲道段级对象（也可独立成 FeatureCollection 交换）"
+        },
+        "a11yjson": {
+          "type": "object",
+          "description": "A11yJSON PlaceInfo 完整载荷（透传，v1 时展开为强类型子集）；属性子集裁剪清单见 spec/02 §1"
+        },
+        "healthScore": {
+          "enum": [
+            "good",
+            "fair",
+            "missing",
+            "digital"
+          ],
+          "description": "点位健康度（管道计算，视图层只读，SOW 3.3）：good=达标/fair=待提升/missing=含缺失/digital=信息无障碍。唯一规则见 spec/02 §5"
+        },
+        "sourceNote": {
+          "type": "string",
+          "description": "数据采编注记（来源概况与缺口说明）"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$ref": "#/$defs/PlaceInfoCN"
+}

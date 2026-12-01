@@ -1,0 +1,312 @@
+{
+  "$id": "https://zeroa11y.site/a11yjson/schema/common.schema.json",
+  "title": "A11yJSON-CN 公共脊柱 v0",
+  "description": "两域共用模型：身份/时间线/证据/来源与置信度/枚举双轨。规格来源：spec/01-公共脊柱.md",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$defs": {
+    "ObjectType": {
+      "enum": [
+        "place",
+        "equipment",
+        "digitalPlace",
+        "interface",
+        "component",
+        "service"
+      ]
+    },
+    "ObjectId": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "全局唯一标识。物理域沿用 DB12 GUID；信息产品域见 01 §1.1 身份规则"
+        },
+        "type": {
+          "$ref": "#/$defs/ObjectType"
+        },
+        "parentId": {
+          "type": "string",
+          "description": "上级对象 id（设施所属场所 / 组件所属 App）"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "中文为主，可附拼音（读屏播报友好）"
+        },
+        "adminCode": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$",
+          "description": "行政区划代码（GB/T 2260），物理域必填"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Status": {
+      "enum": [
+        "pending",
+        "confirmed",
+        "pendingVerification",
+        "closed",
+        "rejected"
+      ],
+      "description": "时间线状态机（英文代码，中文标签见 locale.zh-CN.json）：pending=待核/confirmed=已确认/pendingVerification=待验证/closed=已关闭/rejected=已驳回。v0.5 起数据一律用代码，界面显示经 locale 映射"
+    },
+    "SpecVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "数据实例自报家门：本记录遵循的 A11yJSON-CN 规范版本（当前 0.5.0）。破坏性变更（如 v0→v1 枚举代码化）据此迁移"
+    },
+    "ISODateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "([+-][0-9]{2}:[0-9]{2}|Z)$",
+      "description": "ISO 8601 带时区（+08:00 显式写），禁本地时间字符串"
+    },
+    "ContributorId": {
+      "type": "string",
+      "description": "匿名化后的贡献者 id，不含可识别个人信息"
+    },
+    "EvidenceKind": {
+      "enum": [
+        "photo",
+        "screenshot",
+        "screenDump",
+        "recording",
+        "transcript",
+        "testReport"
+      ]
+    },
+    "Evidence": {
+      "type": "object",
+      "required": [
+        "kind",
+        "uri",
+        "capturedAt"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/EvidenceKind"
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1,
+          "description": "存储指针（平台自定）"
+        },
+        "capturedAt": {
+          "$ref": "#/$defs/ISODateTime"
+        },
+        "context": {
+          "type": "string",
+          "description": "物理域：拍摄位置坐标；信息产品域：设备/系统/读屏器版本"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "证据内容哈希（v0.5 可选，SOW 3.5）——防抵赖：扫描报告/照片入库时计算，复核时比对防篡改"
+        }
+      },
+      "additionalProperties": false
+    },
+    "StatusEvent": {
+      "type": "object",
+      "required": [
+        "to",
+        "at",
+        "by"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/Status"
+        },
+        "to": {
+          "$ref": "#/$defs/Status"
+        },
+        "at": {
+          "$ref": "#/$defs/ISODateTime"
+        },
+        "by": {
+          "$ref": "#/$defs/ContributorId"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "description": "P6 原则：无证据不可达「已关闭」（由校验器附加规则 enforcement，见 validate.mjs）"
+        },
+        "note": {
+          "type": "string",
+          "description": "语音转写原文或人工备注"
+        }
+      },
+      "description": "基础时间线事件；作为基类型被 Incident 扩展（故不封闭 additionalProperties）"
+    },
+    "Issue": {
+      "type": "object",
+      "description": "无障碍事件（唯一权威定义，v0.5）：稳定 id + 当前状态 + 完整流转历史。嵌套于 interfaces[].incidents 时 objectId 可省略（校验器按上下文推断）；独立成文件时 objectId 必填（见 incident.schema.json）",
+      "required": [
+        "id",
+        "specVersion",
+        "objectType",
+        "currentStatus",
+        "history"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "稳定事件 id，全生命周期不变"
+        },
+        "specVersion": {
+          "$ref": "#/$defs/SpecVersion"
+        },
+        "objectId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "事件所属对象 id（嵌套场景可省略，由校验器按宿主推断）"
+        },
+        "objectType": {
+          "$ref": "#/$defs/ObjectType"
+        },
+        "currentStatus": {
+          "$ref": "#/$defs/Status",
+          "description": "当前状态 = history 末事件的 to（校验器强制一致）"
+        },
+        "history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/StatusEvent"
+          },
+          "description": "完整流转历史（≥1 条，按时间升序）。合法流转表见 spec/01 §2（校验器强制）；P6：每条 to=已关闭 的事件必须挂证据"
+        },
+        "atInterfaceId": {
+          "type": "string",
+          "description": "信息产品域：卡在哪个流程入口"
+        },
+        "criterionGuess": {
+          "type": "string",
+          "description": "LLM/用户猜测的判据，仅提示不作定论（P6：结论必须过人工复核）"
+        },
+        "transcript": {
+          "type": "string",
+          "description": "语音吐槽原文（转写）"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      }
+    },
+    "Source": {
+      "enum": [
+        "crowdUser",
+        "expertAudit",
+        "govSurvey",
+        "vendorSelfReport",
+        "autoTest"
+      ]
+    },
+    "Confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "description": "由来源+证据组合计算，不人工自报。规则：expertAudit+证据=high；crowdUser+证据=medium/无证据=low；autoTest=medium（假阴性风险）；≥3 条独立 low 上报升 medium"
+    },
+    "Provenance": {
+      "type": "object",
+      "required": [
+        "source",
+        "confidence"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        }
+      },
+      "additionalProperties": false
+    },
+    "FullValue": {
+      "enum": [
+        "always",
+        "required",
+        "recommended",
+        "possible",
+        "optional",
+        "sometimes",
+        "usually",
+        "discouraged",
+        "forbidden",
+        "impossible",
+        "notAvailable",
+        "notNecessary",
+        "notApplicable",
+        "unknown",
+        "conditional"
+      ],
+      "description": "库内完整枚举：A11yJSON 14 值 + 国内新增 conditional（有条件可用）。null 语义=P1：null=明确没有（核实后），unknown=未知"
+    },
+    "SimpleValue": {
+      "enum": [
+        "clear",
+        "blocked",
+        "conditional",
+        "unknown",
+        "absent",
+        "notApplicable"
+      ],
+      "description": "采集端极简枚举（英文代码，中文标签见 locale）：clear=畅通/blocked=受阻/conditional=有条件/unknown=未知/absent=不存在（应有但缺失）/notApplicable=不涉及（无此设施需求）。「已修复」是状态机事件而非判据值，已从取值移除（spec/01 §4 原纪律）；unknown 绝不填 null"
+    },
+    "ObstructedBy": {
+      "enum": [
+        "sharedBike",
+        "vendor",
+        "parkedCar",
+        "construction",
+        "other"
+      ],
+      "description": "国内新增：动态障碍类型（盲道被占是国内最高频众包事件）"
+    },
+    "CoordSystem": {
+      "enum": [
+        "WGS84",
+        "GCJ-02",
+        "CGCS2000",
+        "BD-09"
+      ],
+      "description": "采集端声明的坐标系；库内统一 WGS84，入库显式转换并保留原始坐标+声明（误差可追责）。BD-09=百度坐标系（国内主流地图平台采用）"
+    },
+    "Connectivity": {
+      "enum": [
+        "good",
+        "fair",
+        "disconnected",
+        "notApplicable"
+      ],
+      "description": "接驳健康度（官方设施台账通用采集项「无障碍设施的接驳程度」）：good=良好/fair=一般/disconnected=未接驳/notApplicable=不涉及。映射 FullValue：good=always/fair=sometimes/disconnected=impossible"
+    },
+    "CriterionId": {
+      "type": "string",
+      "pattern": "^(GB37668-P[1-4]-[0-9]{2}|CN-[A-Z0-9]+-[0-9]{2}|EN301549-[0-9.]+|WCAG2[0-9]-[0-9.]+)$",
+      "description": "判据编号 v1 定稿（spec/05）：GB37668-P[1-4]-NN（NN=04表全局序号1-58）；扩展判据用 CN-/EN301549-/WCAG21- 前缀，不复用、等级变更不改号"
+    },
+    "A11yLevel": {
+      "enum": [
+        "一级",
+        "二级",
+        "三级"
+      ],
+      "description": "GB/T 37668 等级（已核准，58 项；原文「59」系笔误，见 04 表文首注记）"
+    }
+  }
+}

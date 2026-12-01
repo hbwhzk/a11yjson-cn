@@ -1,0 +1,46 @@
+{
+  "id": "com.example.a11yapp",
+  "type": "digitalPlace",
+  "specVersion": "0.5.0",
+  "name": "示例应用",
+  "digitalKind": "nativeApp",
+  "identity": "com.example.a11yapp",
+  "vendor": "示例应用运营方",
+  "elderModeCertified": false,
+  "assessments": [
+    {
+      "criterionId": "GB37668-P1-01",
+      "wcagRef": "WCAG21:1.1.1",
+      "intlRefs": "EN301549:9.1.1.1; 508:E205",
+      "value": "possible",
+      "level": "一级",
+      "evidence": [
+        {
+          "kind": "screenDump",
+          "uri": "local://evidence/sigege-captcha-dump.xml",
+          "capturedAt": "2026-11-27T10:00:00+08:00",
+          "context": "HarmonyOS NEXT / 解说 2.0"
+        }
+      ],
+      "provenance": {
+        "source": "expertAudit",
+        "confidence": "high"
+      },
+      "testedWith": {
+        "osVersion": "HarmonyOS NEXT 5.0",
+        "screenReader": "解说",
+        "srVersion": "2.0",
+        "appVersion": "2.0.0"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "if-login",
+      "name": "注册登录",
+      "stepIndex": 0,
+      "nonVisualCompletable": "yes",
+      "incidents": []
+    }
+  ]
+}

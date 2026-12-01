@@ -1,0 +1,15 @@
+{
+  "name": "a11yjson-cn-schema",
+  "version": "0.6.0",
+  "private": true,
+  "description": "A11yJSON-CN ·《无障碍数据规范》可执行 Schema 与校验器（A11yJSON 的中国实践档案，社区版）",
+  "type": "module",
+  "scripts": {
+    "validate": "node validate.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,280 @@
+{
+  "$id": "https://zeroa11y.site/a11yjson/schema/digital-place.schema.json",
+  "title": "A11yJSON-CN 信息产品域 v0",
+  "description": "数字产品 = 一座「数字建筑」。规格来源：spec/03-信息产品域.md",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$defs": {
+    "DigitalKind": {
+      "enum": [
+        "web",
+        "nativeApp",
+        "miniProgram",
+        "closedDevice",
+        "document",
+        "rtcService"
+      ],
+      "description": "产品类型，见 00-总纲 §4（继承 EN 301 549 章节骨架）"
+    },
+    "NonVisualCompletable": {
+      "enum": [
+        "yes",
+        "no",
+        "partial",
+        "unknown"
+      ],
+      "description": "入口层核心判据：能否凭非视觉通道完成本步"
+    },
+    "TestedWith": {
+      "type": "object",
+      "required": [
+        "osVersion",
+        "screenReader"
+      ],
+      "properties": {
+        "osVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "screenReader": {
+          "type": "string",
+          "minLength": 1,
+          "description": "'解说' | 'TalkBack' | 'NVDA' | ..."
+        },
+        "srVersion": {
+          "type": "string"
+        },
+        "appVersion": {
+          "type": "string",
+          "description": "版本坐标三要素之一（appVersion+osVersion+screenReader），缺任一置信度封顶 medium（校验器附加规则）"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Assessment": {
+      "type": "object",
+      "required": [
+        "criterionId",
+        "value",
+        "evidence",
+        "provenance"
+      ],
+      "properties": {
+        "criterionId": {
+          "$ref": "common.schema.json#/$defs/CriterionId"
+        },
+        "wcagRef": {
+          "type": "string",
+          "pattern": "^WCAG2[0-9]:[0-9.]+$",
+          "description": "如 WCAG21:1.1.1"
+        },
+        "intlRefs": {
+          "type": "string",
+          "description": "如 \"EN301549:9.1.1.1; 508:E205\"（映射输出层）"
+        },
+        "value": {
+          "$ref": "common.schema.json#/$defs/FullValue"
+        },
+        "level": {
+          "$ref": "common.schema.json#/$defs/A11yLevel",
+          "description": "GB/T 37668 判据必填；CN-/EN301549-/WCAG 扩展判据可省略（spec/05：扩展判据无国标等级）"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Evidence"
+          }
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/Provenance"
+        },
+        "testedWith": {
+          "$ref": "#/$defs/TestedWith"
+        },
+        "note": {
+          "type": "string",
+          "description": "评估备注（判据中文名/近似映射说明/违规实例数）"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Incident": {
+      "description": "用户上报的无障碍事件（众包核心输入），内嵌场景 objectId 由宿主推断。权威定义在 common.schema.json#/$defs/Issue——消除双 Incident 同名异物（SOW P3）",
+      "$ref": "common.schema.json#/$defs/Issue"
+    },
+    "InterfaceInfo": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "nonVisualCompletable"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "「注册登录」「支付确认」「图形验证码」"
+        },
+        "stepIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "流程步骤序号——第 N 步卡住 = N 前全部可达（导航式数据）"
+        },
+        "nonVisualCompletable": {
+          "$ref": "#/$defs/NonVisualCompletable"
+        },
+        "incidents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Incident"
+          },
+          "default": []
+        }
+      },
+      "additionalProperties": false
+    },
+    "ComponentInfo": {
+      "type": "object",
+      "required": [
+        "name",
+        "state"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "「弹窗广告」「轮播图」「提交按钮」"
+        },
+        "state": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/FullValue"
+            },
+            {
+              "$ref": "common.schema.json#/$defs/SimpleValue"
+            }
+          ],
+          "description": "对应物理域 Equipment 实时状态范式：弹窗关不掉 = notAvailable"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Evidence"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DigitalPlaceInfo": {
+      "type": "object",
+      "description": "字段继承 common ObjectId（id/type/name/parentId/adminCode），语义见 spec/01 §1；不在此 allOf 引用 ObjectId 以避免 additionalProperties 封闭冲突",
+      "required": [
+        "id",
+        "type",
+        "specVersion",
+        "name",
+        "digitalKind",
+        "identity",
+        "vendor",
+        "assessments",
+        "interfaces"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "const": "digitalPlace"
+        },
+        "specVersion": {
+          "$ref": "common.schema.json#/$defs/SpecVersion"
+        },
+        "parentId": {
+          "type": "string",
+          "description": "闭合功能设备可挂到物理域 PlaceInfo（点位即场所）"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adminCode": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$"
+        },
+        "digitalKind": {
+          "$ref": "#/$defs/DigitalKind"
+        },
+        "identity": {
+          "type": "string",
+          "minLength": 1,
+          "description": "包名 / 域名 / 小程序原始ID / 点位GUID+设备型号 / 文档内容指纹"
+        },
+        "vendor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "运营者（合规主体），与备案主体一致"
+        },
+        "elderModeCertified": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "工信部适老化认证（判据体系外的官方标记）；null=未知"
+        },
+        "category": {
+          "type": "string",
+          "description": "产品类别（如 政府网站/政务服务小程序）——与物理域 category 对齐，便于跨域统计"
+        },
+        "scanMeta": {
+          "type": "object",
+          "description": "最近一次自动扫描元数据（autoTest 生产线）",
+          "properties": {
+            "score": {
+              "type": "number"
+            },
+            "violations": {
+              "type": "integer"
+            },
+            "passes": {
+              "type": "integer"
+            },
+            "inapplicable": {
+              "type": "integer"
+            },
+            "incomplete": {
+              "type": "integer"
+            },
+            "scannedAt": {
+              "$ref": "common.schema.json#/$defs/ISODateTime"
+            },
+            "coverageNote": {
+              "type": "string"
+            }
+          }
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Assessment"
+          }
+        },
+        "interfaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InterfaceInfo"
+          }
+        },
+        "sourceNote": {
+          "type": "string",
+          "description": "数据采编注记（来源概况与缺口说明，导入脚本写入）"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$ref": "#/$defs/DigitalPlaceInfo"
+}

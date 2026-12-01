@@ -1,0 +1,30 @@
+# A11yJSON-CN ·《无障碍数据规范》
+# git 忽略清单
+
+# 依赖
+node_modules/
+
+# 标准原文与数据集（版权灰区 + 大文件，不入库）
+# 获取方式见 README「数据与参考」节
+refs/
+
+# 临时文件
+tmp/
+*.tmp
+*.log
+*.b64
+
+# 生成产物（管道输出，可用 schema/ 下脚本复现，不入库）
+# 包括：全量北京点位数据（136M）、地图网页数据、扫描导入结果等
+schema/examples/imported/
+schema/examples/digital-place.scanned-one.json
+
+# 内部过程文档（不属规范交付物，不发布）
+工作计划-底座加固-20261129.md
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 本地快照（回滚用，不发布）
+*.snapshot-*

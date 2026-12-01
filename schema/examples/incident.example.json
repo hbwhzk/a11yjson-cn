@@ -1,0 +1,59 @@
+{
+  "id": "issue-0001",
+  "specVersion": "0.5.0",
+  "objectId": "com.example.a11yapp",
+  "objectType": "digitalPlace",
+  "currentStatus": "closed",
+  "atInterfaceId": "if-login",
+  "criterionGuess": "GB37668-P1-01",
+  "transcript": "这个验证码没有语音的，我点了好几次都过不去",
+  "provenance": {
+    "source": "crowdUser",
+    "confidence": "medium"
+  },
+  "history": [
+    {
+      "to": "pending",
+      "at": "2026-11-27T11:00:00+08:00",
+      "by": "anon-user-002",
+      "note": "语音吐槽上报（转写）",
+      "evidence": [
+        {
+          "kind": "recording",
+          "uri": "local://evidence/incident-002.m4a",
+          "capturedAt": "2026-11-27T10:58:00+08:00",
+          "context": "HarmonyOS NEXT / 解说 2.0"
+        }
+      ]
+    },
+    {
+      "from": "pending",
+      "to": "confirmed",
+      "at": "2026-11-27T15:30:00+08:00",
+      "by": "expert-a11y-01",
+      "note": "专家复核：读屏实测复现，确为一级判据问题"
+    },
+    {
+      "from": "confirmed",
+      "to": "pendingVerification",
+      "at": "2026-12-05T10:00:00+08:00",
+      "by": "vendor-dev",
+      "note": "厂商声明已修复，发布 v2.0.1"
+    },
+    {
+      "from": "pendingVerification",
+      "to": "closed",
+      "at": "2026-12-08T09:00:00+08:00",
+      "by": "expert-a11y-01",
+      "note": "复测通过，语音验证码可用",
+      "evidence": [
+        {
+          "kind": "recording",
+          "uri": "local://evidence/incident-002-verify.m4a",
+          "capturedAt": "2026-12-08T08:55:00+08:00",
+          "context": "HarmonyOS NEXT / 解说 2.0 / App v2.0.1 复测通过"
+        }
+      ]
+    }
+  ]
+}

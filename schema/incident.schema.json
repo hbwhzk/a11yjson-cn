@@ -1,0 +1,16 @@
+{
+  "$id": "https://zeroa11y.site/a11yjson/schema/incident.schema.json",
+  "title": "A11yJSON-CN 无障碍事件（Issue，众包核心输入）v0.5",
+  "description": "语音吐槽 → Issue(待核) → expertAudit 采信 → Assessment 落库。规格来源：spec/01 §2 + spec/03 §4。两域通用：物理域「盲道被占」与信息域「验证码读不出」同构。独立成文件的 Issue 必须自报 objectId（嵌套场景可省略，由校验器按宿主推断）",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/Issue"
+    },
+    {
+      "required": [
+        "objectId"
+      ]
+    }
+  ]
+}

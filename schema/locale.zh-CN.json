@@ -1,0 +1,47 @@
+{
+  "$comment": "A11yJSON-CN 中文标签映射（v0.5，2026-11-30 定案）：数据库存英文代码，界面显示经本表映射。新增代码必须同步登记本表。",
+  "Status": {
+    "pending": "待核",
+    "confirmed": "已确认",
+    "pendingVerification": "待验证",
+    "closed": "已关闭",
+    "rejected": "已驳回"
+  },
+  "SimpleValue": {
+    "clear": "畅通",
+    "blocked": "受阻",
+    "conditional": "有条件",
+    "unknown": "未知",
+    "absent": "不存在",
+    "notApplicable": "不涉及"
+  },
+  "TactileSurface": {
+    "intact": "整砖完好",
+    "damaged": "破损",
+    "obstructed": "被占",
+    "interrupted": "中断",
+    "discontinuous": "不连续"
+  },
+  "Connectivity": {
+    "good": "良好",
+    "fair": "一般",
+    "disconnected": "未接驳",
+    "notApplicable": "不涉及"
+  },
+  "HealthScore": {
+    "good": "达标",
+    "fair": "待提升",
+    "missing": "含缺失",
+    "digital": "信息无障碍"
+  },
+  "A11yLevel": {
+    "$comment": "A11yLevel（一级/二级/三级）保留中文——国标 GB/T 37668 官方术语即原文（拍板：不代码化）"
+  },
+  "Source": {
+    "crowdUser": "众包用户",
+    "expertAudit": "专家评测",
+    "govSurvey": "政府普查",
+    "vendorSelfReport": "厂商自报",
+    "autoTest": "自动检测"
+  }
+}
