@@ -14,13 +14,21 @@ tmp/
 *.log
 *.b64
 
-# 生成产物（管道输出，可用 schema/ 下脚本复现，不入库）
-# 包括：全量北京点位数据（136M）、地图网页数据、扫描导入结果等
+# 生成产物（管道输出，可用导入管道复现，不入库）
+# 包括：全量导入数据、地图网页数据、扫描导入结果等
 schema/examples/imported/
 schema/examples/digital-place.scanned-one.json
 
-# 内部过程文档（不属规范交付物，不发布）
+# 私有接入配置（区划真实映射、数据集具体缺陷注记——方法公开，指路标不公开）
+schema/district-map.json
+
+# 内部过程文档与实施资产（不属规范交付物，不发布；本地保留）
 工作计划-底座加固-20261129.md
+spec/06-北京数据集适配案例.md
+spec/07-信息域对照样板.md
+import_beijing.py
+import_digital_gov.py
+export_web_map.py
 
 # 系统文件
 .DS_Store

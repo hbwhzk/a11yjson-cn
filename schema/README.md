@@ -14,6 +14,8 @@
 | `validate.mjs` | 校验器：内容路由 + JSON Schema + 规范附加规则 + Issue 流转表 + 引用完整性 | — |
 | `migrate-enums.py` | 存量数据中文枚举 → 英文代码迁移（v0.5 破坏性变更配套） | spec/01 §5 |
 | `import_axe.py` | axe-core 扫描报告 → DigitalPlaceInfo（通用转换器示例） | spec/06 |
+| `import_eav_ledger.py` | EAV 长表式官方台账 → 物理域导入管道（通用；区划映射/快照时间经 CLI 注入，专用接入配置不入库） | spec/06 |
+| `district-map.example.json` | 区划映射示例文件（实际映射按行政区自备） | spec/06 |
 | `examples/` | 三份手写示例（App 产品 / 地铁站+被占盲道 / 语音吐槽事件），全部通过校验 | — |
 
 ## 用法
@@ -58,4 +60,4 @@ node validate.mjs --as-of 2026-12-01 your-data.json   # 固定时间基准（72h
 - A11yJSON `Accessibility` 完整字段集未展开——`a11yjson` 透传对象，v1 展开为强类型子集
 - 置信度自动计算、坐标系转换层为规范配套件，不在 Schema 内
 - 跨域引用（闭合功能设备挂物理场所）用 parentId，未做引用完整性校验
-- 官方数据集适配的实施资产（EAV 台账/信息交流记录转换器、地图导出）不在本仓库发布，方法论见 spec/06
+- **专用接入配置与数据明细不在本仓库发布**（区划真实映射、数据集具体缺陷注记等走私有配置）；通用转换器（`import_eav_ledger.py`、`import_axe.py`）公开，接入方法见 spec/06

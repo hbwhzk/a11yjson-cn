@@ -47,8 +47,7 @@ a11yjson-cn/
 │   ├── 04-判据映射表.md      ← GB/T 37668 58项 × WCAG 2.1 × EN 301 549 × 508（已核准）
 │   ├── 04a-表A1逐行核对清单.md ← GB/T 37668 附录 A 逐行核对留档
 │   ├── 05-criterionId编号规则.md
-│   ├── 06-真实数据适配方法论.md
-│   └── 07-信息域对照样板.md
+│   └── 06-真实数据适配方法论.md
 └── schema/                   ← 可执行规范
     ├── common.schema.json           ← 公共脊柱（Issue / Evidence / Provenance / 枚举）
     ├── physical-place.schema.json   ← 物理域
@@ -57,6 +56,8 @@ a11yjson-cn/
     ├── locale.zh-CN.json            ← 枚举英文代码 → 中文标签
     ├── validate.mjs                 ← 校验器（结构 + 流转表 + 引用完整性）
     ├── import_axe.py                ← axe-core 扫描报告 → 本规范（通用转换器示例）
+    ├── import_eav_ledger.py         ← EAV 长表式官方台账 → 本规范（通用导入管道，接入配置自备）
+    ├── district-map.example.json    ← 区划映射示例（实际映射按行政区自备，不入库）
     ├── migrate-enums.py             ← 存量数据枚举迁移
     └── examples/                    ← 手写示例（数据明细与生成产物均不入库）
 ```
@@ -77,7 +78,7 @@ npm run validate   # 校验三份手写示例（结构 + Issue 流转 + 附加�
 |---|---|---|
 | 各级标准原文（GB/T 37668、DB12/T 1093、EN 301 549 等） | 版权归发布机构 | 通过标准信息服务平台的公开检索渠道按标准号获取 |
 | 官方无障碍设施数据集 | 遵循数据平台自身授权条款；明细不托管于本仓库 | 通过各地公共数据开放平台的官方授权流程申请 |
-| 全量导入数据 / 地图网页等生成产物 | 可由导入管道复现 | 各使用方按自身数据源实现导入管道（可参考 `schema/import_axe.py` 的模式） |
+| 全量导入数据 / 地图网页等生成产物 | 可由导入管道复现 | 各使用方按自身数据源实现导入管道（物理台账参照 `schema/import_eav_ledger.py`，扫描报告参照 `schema/import_axe.py`） |
 
 官方数据适配的方法论与模型结论（不含任何具体数据集信息）见 `spec/06-真实数据适配方法论.md`。
 
