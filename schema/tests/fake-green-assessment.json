@@ -1,0 +1,38 @@
+{
+  "id": "com.example.fakegreen",
+  "type": "digitalPlace",
+  "specVersion": "0.5.0",
+  "digitalKind": "web",
+  "identity": "example.test",
+  "vendor": "示例应用运营方",
+  "name": "负向示例：假绿判据（possible 但 note 声称违规实例）",
+  "category": "政府网站",
+  "assessments": [
+    {
+      "criterionId": "GB37668-P1-02",
+      "wcagRef": "WCAG21:1.1.1",
+      "intlRefs": "EN301549:9.1.1.1",
+      "level": "二级",
+      "value": "possible",
+      "evidence": [
+        { "kind": "testReport", "uri": "scan-report://fakegreen0000000000000000000000", "capturedAt": "2026-12-02T08:00:00.000Z" }
+      ],
+      "provenance": { "source": "autoTest", "confidence": "medium" },
+      "note": "axe image-alt（impact=critical，17 处实例）"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "if-home",
+      "name": "首页",
+      "nonVisualCompletable": "unknown",
+      "incidents": []
+    }
+  ],
+  "scanMeta": {
+    "score": 72,
+    "violations": 5,
+    "passes": 27,
+    "coverageNote": "负向示例"
+  }
+}

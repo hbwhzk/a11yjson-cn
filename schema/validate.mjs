@@ -124,6 +124,12 @@ function extraRules(kind, data, errors, asOf) {
       if (missing && a.provenance?.confidence === 'high') {
         errors.push(`$.assessments[${a.criterionId}]: 版本坐标不完整（appVersion/osVersion/screenReader），置信度封顶 medium`);
       }
+      // 假绿判据（spec/06 §2 纪律 2 延伸）：note 声称有违规实例，value 却是 possible——自相矛盾，拒收
+      // 背景：axe 同名规则可两侧返回（violations + 空 nodes 的 passes），Producer 去重若"最后一条覆盖"会造出假绿
+      const note = a.note || '';
+      if (a.value === 'possible' && /违规|实例/.test(note)) {
+        errors.push(`$.assessments[${a.criterionId}]: 判据值 possible 与违规 note 矛盾（假绿判据）——note=${note.slice(0, 40)}`);
+      }
     }
     // 引用完整性：内嵌 Issue 的 atInterfaceId 必须指向宿主 interfaces[].id
     const ifIds = new Set((data.interfaces || []).map(i => i.id));

@@ -11,6 +11,7 @@ const cases = [
   { file: 'missing-specversion.json', expect: ['specVersion'] },
   { file: 'unrecognizable.json',      expect: ['无法识别'] },
   { file: 'old-chinese-enum.json',    expect: ['非法流转'] },
+  { file: 'fake-green-assessment.json', expect: ['假绿判据'] },
 ];
 
 let fail = 0;
