@@ -131,6 +131,22 @@ function extraRules(kind, data, errors, asOf) {
         errors.push(`$.assessments[${a.criterionId}]: 判据值 possible 与违规 note 矛盾（假绿判据）——note=${note.slice(0, 40)}`);
       }
     }
+    // 去分数化（spec/06 纪律 4，2026-12-03 老板拍板）：score 不得再作为对外口径产生
+    // 历史档案可保留 score（读不拒），新档案若带非空 score 且缺 violationNodes 则提示口径过时
+    const sm = data.scanMeta || {};
+    if (sm.score != null && sm.violationNodes == null) {
+      errors.push(`WARN $.scanMeta: 存在 score 但缺 violationNodes——口径过时（2026-12-03 起违规口径=元素数非分数），建议重扫`);
+    }
+    // incident.nodes 明细封顶校验（Q-54：单站档案自包含，防超长页爆炸）
+    let nodeTotal = 0;
+    for (const itf of data.interfaces || []) {
+      for (const inc of itf.incidents || []) {
+        for (const n of inc.nodes || []) nodeTotal++;
+      }
+    }
+    if (nodeTotal > 20) {
+      errors.push(`WARN $.interfaces: incident.nodes 明细总数 ${nodeTotal} 超过封顶 20（超长页应截断）`);
+    }
     // 引用完整性：内嵌 Issue 的 atInterfaceId 必须指向宿主 interfaces[].id
     const ifIds = new Set((data.interfaces || []).map(i => i.id));
     for (const itf of data.interfaces || []) {
