@@ -1,7 +1,7 @@
 {
   "id": "110108-POI-0001",
   "type": "place",
-  "specVersion": "0.5.0",
+  "specVersion": "0.6.0",
   "name": "示例地铁站 B 口",
   "adminCode": "110108",
   "geometry": {

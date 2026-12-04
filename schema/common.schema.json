@@ -60,7 +60,7 @@
     "SpecVersion": {
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
-      "description": "数据实例自报家门：本记录遵循的 A11yJSON-CN 规范版本（当前 0.5.0）。破坏性变更（如 v0→v1 枚举代码化）据此迁移。版本口径：数据模型版本与仓库/工具版本（package.json 0.6.0）独立演进"
+      "description": "数据实例自报家门：本记录遵循的 A11yJSON-CN 规范版本（当前 0.6.0）。破坏性变更（如 v0→v1 枚举代码化）据此迁移。版本口径：数据模型版本与仓库/工具版本（package.json 0.6.0）独立演进"
     },
     "ISODateTime": {
       "type": "string",

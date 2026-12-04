@@ -1,7 +1,7 @@
 {
   "id": "com.example.a11yapp",
   "type": "digitalPlace",
-  "specVersion": "0.5.0",
+  "specVersion": "0.6.0",
   "digitalKind": "web",
   "identity": "example.test",
   "vendor": "示例应用运营方",
@@ -16,7 +16,7 @@
       "incidents": [
         {
           "id": "ISS-BAD-1",
-          "specVersion": "0.5.0",
+          "specVersion": "0.6.0",
           "objectType": "digitalPlace",
           "currentStatus": "closed",
           "history": [

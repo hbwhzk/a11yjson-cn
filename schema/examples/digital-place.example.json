@@ -1,7 +1,7 @@
 {
   "id": "com.example.a11yapp",
   "type": "digitalPlace",
-  "specVersion": "0.5.0",
+  "specVersion": "0.6.0",
   "name": "示例应用",
   "digitalKind": "nativeApp",
   "identity": "com.example.a11yapp",

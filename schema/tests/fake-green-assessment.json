@@ -1,7 +1,7 @@
 {
   "id": "com.example.fakegreen",
   "type": "digitalPlace",
-  "specVersion": "0.5.0",
+  "specVersion": "0.6.0",
   "digitalKind": "web",
   "identity": "example.test",
   "vendor": "示例应用运营方",

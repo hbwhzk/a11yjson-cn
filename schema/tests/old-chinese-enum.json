@@ -1,6 +1,6 @@
 {
   "id": "ISS-OLD-ENUM",
-  "specVersion": "0.5.0",
+  "specVersion": "0.6.0",
   "objectId": "com.example.a11yapp",
   "objectType": "digitalPlace",
   "currentStatus": "已确认",
